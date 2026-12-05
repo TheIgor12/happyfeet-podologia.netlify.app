@@ -92,6 +92,8 @@ document.documentElement.classList.add("js");
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-track]");
     if (!el || !window.HF) return;
+    // Os novos cliques externos só são contabilizados com consentimento analítico.
+    if (el.hasAttribute("data-analytics-consent") && window.HF.consent() !== "granted") return;
     var name = el.getAttribute("data-track");
     window.HF.track(name, /^(whatsapp|telefone)/.test(name));
   });
