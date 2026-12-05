@@ -68,6 +68,8 @@ p{margin:0 0 1em}
 .eyebrow{text-transform:uppercase;letter-spacing:1.2px;font-size:13px;font-weight:700;color:#bcd0ff;margin-bottom:.8em}
 .eyebrow-dark{color:var(--accent)}
 .hero h1{font-size:clamp(32px,4.4vw,52px);letter-spacing:-.5px;margin-bottom:.45em}
+.hero-address{margin:0;font-size:17px;font-weight:600;color:#eaf0ff}
+.hero-service-link{color:inherit;text-decoration:underline;text-underline-offset:.2em}
 .lead{font-size:clamp(17px,1.6vw,19px);color:#e3eaff;max-width:56ch}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 24px}
 .hero-points{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;color:#dbe5ff}
