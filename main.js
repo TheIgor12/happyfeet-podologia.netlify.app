@@ -88,13 +88,38 @@ document.documentElement.classList.add("js");
   // Ano do rodapé
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
-  // Medição de cliques (WhatsApp e telefone contam como contato)
+  // Só guardar a origem de publicidade, sem identificadores de clique ou dados de saúde.
+  function paidOrigin() {
+    if (!window.HF || window.HF.consent() !== "granted") return false;
+    try {
+      var p = new URLSearchParams(location.search);
+      if (p.get("utm_source") === "google" && p.get("utm_medium") === "cpc") {
+        sessionStorage.setItem("hf-paid-origin", "1");
+      }
+      return sessionStorage.getItem("hf-paid-origin") === "1";
+    } catch (e) { return false; }
+  }
+  function updateConnectLinks() {
+    var paid = paidOrigin();
+    document.querySelectorAll('a[data-track="agenda_online"], a[data-track="perfil_connect"]').forEach(function(a) {
+      var u = new URL(a.href);
+      if (u.origin !== "https://connectblackflow.app.br") return;
+      u.searchParams.set("utm_source", "site_happyfeet");
+      u.searchParams.set("utm_medium", paid ? "paid_referral" : "referral");
+      a.href = u.href;
+    });
+  }
+  updateConnectLinks();
+
+  // Medição de cliques com consentimento e eventos distintos
+
   document.addEventListener("click", function (e) {
     var el = e.target.closest("[data-track]");
     if (!el || !window.HF) return;
     // Os novos cliques externos só são contabilizados com consentimento analítico.
     if (el.hasAttribute("data-analytics-consent") && window.HF.consent() !== "granted") return;
     var name = el.getAttribute("data-track");
+    if (name === "agenda_online" || name === "perfil_connect") updateConnectLinks();
     window.HF.track(name);
   });
 
@@ -111,6 +136,8 @@ document.documentElement.classList.add("js");
       var b = e.target.closest("[data-consent]");
       if (!b) return;
       window.HF.setConsent(b.getAttribute("data-consent"));
+      if (window.HF.consent() !== "granted") { try { sessionStorage.removeItem("hf-paid-origin"); } catch (e) {} }
+      updateConnectLinks();
       show(false);
     });
     if (prefs) {
