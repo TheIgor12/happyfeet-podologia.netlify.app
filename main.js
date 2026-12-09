@@ -95,7 +95,7 @@ document.documentElement.classList.add("js");
     // Os novos cliques externos só são contabilizados com consentimento analítico.
     if (el.hasAttribute("data-analytics-consent") && window.HF.consent() !== "granted") return;
     var name = el.getAttribute("data-track");
-    window.HF.track(name, /^(whatsapp|telefone)/.test(name));
+    window.HF.track(name);
   });
 
   // Aviso de cookies (só aparece se houver medição configurada)
