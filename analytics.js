@@ -77,14 +77,22 @@
       gtag("consent", "update", consentState(v));
       updateAnalyticsConsent(v);
     },
-    track: function (name, isLead) {
-      if (!window.HF.enabled) return;
-      // Evento para o contêiner do Google (WhatsApp ou telefone = "contato_click")
-      window.dataLayer.push({ event: isLead ? "contato_click" : "site_click", click_name: name });
-      gtag("event", isLead ? "generate_lead" : "click", { event_label: name });
-      if (isLead && cfg.adsId && cfg.adsConversionLabel) {
+    track: function (name) {
+      if (!window.HF.enabled || read() !== "granted") return;
+      // Eventos genéricos: não enviar serviço, diagnóstico ou informação do paciente.
+      var whatsapp = /^whatsapp/.test(name);
+      var phone = /^telefone/.test(name) || name === "hero_ligar";
+      var connect = name === "agenda_online" || name === "perfil_connect";
+      var eventName = whatsapp ? "whatsapp_click" : phone ? "phone_click" : connect ? "connect_click" : "site_click";
+      window.dataLayer.push({ event: eventName });
+      gtag("event", eventName, { send_to: cfg.ga4Id, page_location: "https://clinicahappyfeet.com.br/", page_referrer: "", page_title: "HappyFEET" });
+      // Preserva o rótulo existente para WhatsApp, sem contar telefone ou saída para agenda.
+      if (whatsapp && cfg.adsId && cfg.adsConversionLabel) {
         gtag("event", "conversion", {
           send_to: cfg.adsId + "/" + cfg.adsConversionLabel,
+          page_location: "https://clinicahappyfeet.com.br/",
+          page_referrer: "",
+          page_title: "HappyFEET",
           value: 1.0,
           currency: "BRL"
         });
