@@ -83,7 +83,8 @@
       var whatsapp = /^whatsapp/.test(name);
       var phone = /^telefone/.test(name) || name === "hero_ligar";
       var connect = name === "agenda_online" || name === "perfil_connect";
-      var eventName = whatsapp ? "whatsapp_click" : phone ? "phone_click" : connect ? "connect_click" : "site_click";
+      var direction = name === "como_chegar";
+      var eventName = whatsapp ? "whatsapp_click" : phone ? "phone_click" : connect ? "connect_click" : direction ? "direction_click" : "site_click";
       window.dataLayer.push({ event: eventName });
       gtag("event", eventName, { send_to: cfg.ga4Id, page_location: "https://clinicahappyfeet.com.br/", page_referrer: "", page_title: "HappyFEET" });
       // Preserva o rótulo existente para WhatsApp, sem contar telefone ou saída para agenda.
