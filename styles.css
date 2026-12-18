@@ -276,8 +276,8 @@ p{margin:0 0 1em}
 .stars{color:#d9a520;font-size:20px;letter-spacing:2px;margin:14px 0 6px}
 .review blockquote{margin:0}
 .review blockquote p{margin:0;color:#2a3346;font-size:16.5px}
-.carousel-btn{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--navy);color:var(--gold-light);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 24px rgba(10,23,51,.25);display:grid;place-items:center;padding-bottom:4px}
-.carousel-btn:disabled{opacity:.3;cursor:default}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:var(--gold-light);font-size:28px;line-height:1;cursor:pointer;box-shadow:0 10px 24px rgba(10,23,51,.25);display:grid;place-items:center;padding-bottom:4px}
+.carousel-btn:disabled{opacity:.55;cursor:default}
 .carousel-btn.prev{left:-64px}
 .carousel-btn.next{right:-64px}
 @media (max-width:1320px){.carousel{padding:0 58px}.carousel-btn.prev{left:0}.carousel-btn.next{right:0}}
@@ -489,3 +489,23 @@ h1,h2,h3,.step-n,.lp-panel ol li::before,.diff-item b,.rating-main strong,.daily
 .video-card figcaption{padding:14px 18px 18px;font-size:.92rem;line-height:1.5;color:#3b4660}
 .video-card figcaption strong{display:block;color:var(--navy);margin-bottom:2px}
 .video-card-solo{max-width:320px}
+
+/* Destaques (pé diabético, micose, unha encravada) */
+.cards .feature-carousel{grid-column:1/-1;position:relative;padding:0 62px}
+.feature-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.feature-track::-webkit-scrollbar{display:none}
+.cards .feature-slide{scroll-snap-align:start;position:relative;grid-column:auto}
+.feature-carousel .carousel-btn{transform:translateY(-50%);margin-top:-14px}
+.feature-carousel .carousel-btn.prev{left:0}
+.feature-carousel .carousel-btn.next{right:0}
+.carousel-btn:hover:not(:disabled){background:var(--navy-2);border-color:var(--gold-light)}
+.feature-dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.feature-dots span{width:8px;height:8px;border-radius:50%;background:rgba(201,162,74,.35);transition:width .2s,background .2s}
+.feature-dots span.on{width:22px;border-radius:999px;background:var(--gold)}
+@media (max-width:640px){
+  .cards .feature-carousel{padding:0}
+  .feature-carousel .carousel-btn{display:grid;width:40px;height:40px;font-size:24px;top:auto;bottom:-6px;transform:none;margin:0}
+  .feature-carousel .carousel-btn.prev{left:0}
+  .feature-carousel .carousel-btn.next{right:0}
+  .feature-dots{min-height:40px;align-items:center;margin-top:10px}
+}

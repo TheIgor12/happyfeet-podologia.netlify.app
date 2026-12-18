@@ -198,7 +198,10 @@
           </div>
         </div>
       </article>
-      <article class="card card-feature" id="pe-diabetico">
+      <div class="feature-carousel" aria-label="Tratamentos em destaque">
+        <button class="carousel-btn prev" type="button" aria-label="Destaque anterior">‹</button>
+        <div class="feature-track">
+      <article class="card card-feature feature-slide" id="pe-diabetico-destaque" role="group" aria-roledescription="destaque">
         <span class="card-badge">Novo</span>
         <div class="card-body card-feature-row">
           <div class="card-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></div>
@@ -213,6 +216,39 @@
           </div>
         </div>
       </article>
+      <article class="card card-feature feature-slide" id="micose-destaque" role="group" aria-roledescription="destaque">
+        <span class="card-badge">Novo</span>
+        <div class="card-body card-feature-row">
+          <div class="card-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></div>
+          <div>
+            <p class="tag">Micose na unha</p>
+            <h3><a href="fungo-na-unha.html">Micose na unha tem tratamento</a></h3>
+            <p>Limpeza técnica da unha, laserterapia e cuidado em casa com acompanhamento. Veja casos reais de antes e depois.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://wa.me/5547988604551" data-wa="Olá! Gostaria de agendar uma avaliação gratuita para micose na unha." data-track="whatsapp_micose_destaque" target="_blank" rel="noopener">Agendar avaliação gratuita</a>
+            <a class="card-more" href="fungo-na-unha.html">Ver casos reais</a>
+          </div>
+        </div>
+      </article>
+      <article class="card card-feature feature-slide" id="unha-encravada-destaque" role="group" aria-roledescription="destaque">
+        <div class="card-body card-feature-row">
+          <div class="card-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></div>
+          <div>
+            <p class="tag">Unha encravada</p>
+            <h3><a href="unha-encravada.html">Alívio da dor da unha encravada</a></h3>
+            <p>Remoção da espícula com técnica e assepsia, alívio da inflamação e orientação de corte e calçados para o problema não voltar.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-gold" href="https://wa.me/5547988604551" data-wa="Olá! Gostaria de agendar uma avaliação gratuita para unha encravada." data-track="whatsapp_unha_encravada_destaque" target="_blank" rel="noopener">Agendar avaliação gratuita</a>
+            <a class="card-more" href="unha-encravada.html">Ver como funciona</a>
+          </div>
+        </div>
+      </article>
+        </div>
+        <button class="carousel-btn next" type="button" aria-label="Próximo destaque">›</button>
+        <div class="feature-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -250,7 +286,7 @@
         <span class="rating-sub">Nota máxima com base em <strong>47 avaliações</strong> no Google</span>
       </a>
     </header>
-    <div class="carousel reveal">
+    <div class="carousel reveal" data-carousel>
       <button class="carousel-btn prev" type="button" aria-label="Avaliação anterior">‹</button>
       <ul class="reviews" tabindex="0" aria-label="Avaliações de pacientes">
       <li class="review">

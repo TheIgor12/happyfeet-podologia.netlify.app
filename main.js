@@ -52,25 +52,32 @@ document.documentElement.classList.add("js");
     if (tr.getAttribute("data-days").split(",").indexOf(String(day)) > -1) tr.classList.add("today");
   });
 
-  // Carrossel de avaliações
-  var track = document.querySelector(".reviews");
-  if (track) {
-    var prev = document.querySelector(".carousel-btn.prev");
-    var next = document.querySelector(".carousel-btn.next");
+  // Carrosséis (avaliações e destaques)
+  document.querySelectorAll(".carousel, .feature-carousel").forEach(function (box) {
+    var track = box.querySelector(".reviews, .feature-track");
+    var prev = box.querySelector(".carousel-btn.prev");
+    var next = box.querySelector(".carousel-btn.next");
+    if (!track || !prev || !next) return;
+    var dots = box.querySelectorAll(".feature-dots span");
     var stepSize = function () {
-      var item = track.querySelector(".review");
-      return item ? item.getBoundingClientRect().width + 24 : track.clientWidth;
+      var item = track.firstElementChild;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return item ? item.getBoundingClientRect().width + gap : track.clientWidth;
     };
     var update = function () {
       prev.disabled = track.scrollLeft <= 4;
       next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+      if (dots.length) {
+        var i = Math.round(track.scrollLeft / stepSize());
+        dots.forEach(function (d, k) { d.classList.toggle("on", k === i); });
+      }
     };
     prev.addEventListener("click", function () { track.scrollBy({ left: -stepSize() }); });
     next.addEventListener("click", function () { track.scrollBy({ left: stepSize() }); });
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
-  }
+  });
 
   // Animação de entrada das seções
   var reveals = document.querySelectorAll(".reveal");
