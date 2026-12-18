@@ -467,7 +467,7 @@ p{margin:0 0 1em}
   .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,23,51,.96);backdrop-filter:blur(10px);border-top:1px solid rgba(217,180,94,.4)}
   .sticky-cta .btn{flex:1;padding:.85rem 1rem;font-size:15.5px}
   .sticky-cta .btn-outline-light{flex:0 0 auto}
-  .lp{padding-bottom:76px}
+  .lp{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
   .lp.consent-open .consent{bottom:86px}
   .two-col{grid-template-columns:1fr}
   .daily{columns:1}
